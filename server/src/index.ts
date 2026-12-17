@@ -4,9 +4,11 @@ import { createApp } from './routes/api.js';
 
 const db = openDatabase();
 seedInitialData(db);
-const server = createApp(db).listen(Number(process.env.PORT ?? 3001), '127.0.0.1', () => {
+const host = process.env.HOST ?? '0.0.0.0';
+const port = Number(process.env.PORT ?? 3001);
+const server = createApp(db).listen(port, host, () => {
   const addr = server.address();
-  if (addr && typeof addr !== 'string') console.log(`EXPIM API http://127.0.0.1:${addr.port}`);
+  if (addr && typeof addr !== 'string') console.log(`EXPIM listening on http://${host}:${addr.port}`);
 });
 function shutdown() {
   server.close(() => db.close());

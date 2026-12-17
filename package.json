@@ -1,0 +1,43 @@
+{
+  "name": "expim",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p client --noEmit",
+    "test": "vitest run",
+    "dev": "concurrently -k -n api,web \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "vite client",
+    "dev:server": "node --watch --import tsx server/src/index.ts",
+    "build:server": "tsc -p server/tsconfig.build.json",
+    "build": "npm run build:server && vite build client",
+    "start": "node server/dist/index.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "express": "^5.1.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^6.0.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^9.2.5",
+    "supertest": "^7.1.4",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12"
+  }
+}
